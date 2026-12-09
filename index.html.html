@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Safety - A Fundamental Right</title>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; }
+  #instructions {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(10,20,35,.85); color: white; padding: 10px 18px;
+    border-radius: 10px; z-index: 10; font-size: 13px;
+    text-align: center; pointer-events: none; width: max-content;
+    max-width: calc(100vw - 40px);
+  }
+</style>
+</head>
+<body>
+<div id="instructions">WOMEN'S SAFETY | Look around • Point controller • Press trigger to interact</div>
+
+<a-scene renderer="antialias: true; colorManagement: true"
+         background="color: #101a2b" vr-mode-ui="enabled: true">
+  <a-entity light="type: ambient; color: #CCDDEE; intensity: 0.9"></a-entity>
+  <a-entity light="type: directional; color: #FFFFFF; intensity: 1.1" position="-3 7 4"></a-entity>
+
+  <a-entity id="cameraRig">
+    <a-entity id="camera" camera look-controls wasd-controls="enabled: false" position="0 1.6 0">
+      <a-entity cursor="rayOrigin: mouse; fuse: false"
+                raycaster="objects: .clickable; far: 15"
+                position="0 0 -1"
+                geometry="primitive: ring; radiusInner: 0.008; radiusOuter: 0.014"
+                material="color: #00FFFF; shader: flat"></a-entity>
+    </a-entity>
+    <a-entity laser-controls="hand: right"
+              raycaster="objects: .clickable; far: 15"
+              line="color: #00FFFF; opacity: 0.8"></a-entity>
+    <a-entity laser-controls="hand: left"
+              raycaster="objects: .clickable; far: 15"
+              line="color: #FFFFFF; opacity: 0.6"></a-entity>
+  </a-entity>
+
+  <a-sky id="sky" color="#101A2B"></a-sky>
+  <a-plane id="ground" rotation="-90 0 0" width="80" height="80"
+           color="#293747" position="0 0 0"></a-plane>
+
+  <a-entity id="environment">
+    <a-box position="-5 2 -8" width="4" height="4" depth="3" color="#34465D"></a-box>
+    <a-box position="5 2 -9" width="4" height="4" depth="3" color="#34465D"></a-box>
+    <a-box position="-5 5 -8" width="4" height="2" depth="3" color="#24344A"></a-box>
+    <a-box position="5 5 -9" width="4" height="2" depth="3" color="#24344A"></a-box>
+    <a-box position="-5 2 -6.43" width=".55" height=".7" depth=".05" color="#64C8E8"></a-box>
+    <a-box position="-4 2 -6.43" width=".55" height=".7" depth=".05" color="#64C8E8"></a-box>
+    <a-box position="5 2 -7.43" width=".55" height=".7" depth=".05" color="#64C8E8"></a-box>
+    <a-box position="4 2 -7.43" width=".55" height=".7" depth=".05" color="#64C8E8"></a-box>
+    <a-cylinder position="-3 2 -4" radius=".06" height="4" color="#AABBCD"></a-cylinder>
+    <a-sphere position="-3 4 -4" radius=".18"
+      material="color: #FFEBA1; emissive: #FFEBA1; emissiveIntensity: 1"></a-sphere>
+    <a-cylinder position="3 2 -6" radius=".06" height="4" color="#AABBCD"></a-cylinder>
+    <a-sphere position="3 4 -6" radius=".18"
+      material="color: #FFEBA1; emissive: #FFEBA1; emissiveIntensity: 1"></a-sphere>
+  </a-entity>
+
+  <a-entity id="mainPanel" position="0 2.2 -3">
+    <a-plane width="4.5" height="3.3"
+      material="color: #101D32; opacity: .96; shader: flat"></a-plane>
+    <a-text id="heading" value="WOMEN'S SAFETY" position="0 1.15 .02"
+      align="center" width="5" color="#5DE1F2" font="roboto" wrap-count="30"></a-text>
+    <a-text id="description" value="A FUNDAMENTAL RIGHT, NOT A PRIVILEGE"
+      position="0 .62 .02" align="center" width="4.5" color="#FFFFFF"
+      font="roboto" wrap-count="42"></a-text>
+    <a-text id="details"
+      value="Every woman deserves to live with dignity, freedom, equality and security."
+      position="0 -.05 .02" align="center" width="3.7" color="#DCE8F5"
+      font="roboto" wrap-count="38" line-height="55"></a-text>
+    <a-plane id="actionButton" class="clickable" position="0 -.92 .08"
+      width="1.8" height=".4" material="color: #087E9D; shader: flat"
+      button-action
+      text="value: START EXPERIENCE; align: center; color: white; width: 3.5; font: roboto"
+      animation__mouseenter="property: scale; to: 1.06 1.06 1.06; startEvents: mouseenter; dur: 150"
+      animation__mouseleave="property: scale; to: 1 1 1; startEvents: mouseleave; dur: 150"></a-plane>
+  </a-entity>
+
+  <a-entity id="hotspots" visible="false">
+    <a-sphere class="clickable" position="-2 1.4 -3" radius=".22"
+      material="color: #FFCC44; emissive: #FFAA00; emissiveIntensity: .6"
+      hotspot="title: POOR STREET LIGHTING; message: Poor lighting makes public spaces less comfortable and can increase safety risks. Better lighting and thoughtful urban planning can improve visibility."></a-sphere>
+    <a-sphere class="clickable" position="2 1.4 -3" radius=".22"
+      material="color: #FF6655; emissive: #FF3322; emissiveIntensity: .6"
+      hotspot="title: UNSAFE PUBLIC SPACES; message: Isolated areas and a lack of accessible support can make people feel unsafe. Communities and authorities should work together to improve public spaces."></a-sphere>
+    <a-sphere class="clickable" position="0 2.4 -4" radius=".22"
+      material="color: #55DDFF; emissive: #00BBFF; emissiveIntensity: .6"
+      hotspot="title: LACK OF EMERGENCY SUPPORT; message: Accessible helplines, trained responders and visible assistance systems are important parts of a safer community."></a-sphere>
+    <a-sphere class="clickable" position="0 .8 -2.5" radius=".22"
+      material="color: #FF88CC; emissive: #FF44AA; emissiveIntensity: .6"
+      hotspot="title: HARASSMENT AND DISCRIMINATION; message: Harassment and gender-based discrimination violate dignity and equality. Respectful behaviour and responsible bystander intervention help build safer communities."></a-sphere>
+  </a-entity>
+
+  <a-entity id="safeEnvironment" visible="false">
+    <a-cylinder position="-3 2 -4" radius=".06" height="4" color="#FFFFFF"></a-cylinder>
+    <a-sphere position="-3 4 -4" radius=".3"
+      material="color: #FFECA0; emissive: #FFECA0; emissiveIntensity: 1.5"></a-sphere>
+    <a-cylinder position="3 2 -6" radius=".06" height="4" color="#FFFFFF"></a-cylinder>
+    <a-sphere position="3 4 -6" radius=".3"
+      material="color: #FFECA0; emissive: #FFECA0; emissiveIntensity: 1.5"></a-sphere>
+    <a-box position="0 .05 -5" width="6" height=".1" depth="3" color="#287A65"></a-box>
+    <a-text value="A SAFER COMMUNITY" position="0 2.5 -5"
+      align="center" width="5" color="#7CFFD2"></a-text>
+  </a-entity>
+
+  <a-entity id="navigation" visible="false" position="0 .6 -2.5">
+    <a-plane class="clickable" scene-nav="target: 1" position="-1.1 0 0"
+      width=".9" height=".32" color="#176B87"
+      text="value: PREVIOUS; align: center; color: white; width: 3"></a-plane>
+    <a-plane class="clickable" scene-nav="target: 99" position="1.1 0 0"
+      width=".9" height=".32" color="#176B87"
+      text="value: NEXT; align: center; color: white; width: 3"></a-plane>
+  </a-entity>
+
+  <a-plane id="restart" class="clickable" visible="false"
+    position="0 .35 -2.5" width="1.5" height=".35" color="#087E9D"
+    text="value: RESTART EXPERIENCE; align: center; color: white; width: 3.5"
+    restart-action></a-plane>
+</a-scene>
+
+<script>
+const scenes = [
+  {
+    title: "WOMEN'S SAFETY",
+    subtitle: "A FUNDAMENTAL RIGHT, NOT A PRIVILEGE",
+    description: "Every woman deserves to live with dignity, freedom, equality and security.",
+    button: "START EXPERIENCE"
+  },
+  {
+    title: "THE REALITY",
+    subtitle: "UNDERSTANDING THE CHALLENGES",
+    description: "Harassment, domestic violence, discrimination and unsafe public spaces affect women's everyday lives. Fear should never limit freedom.",
+    button: "EXPLORE THE CHALLENGES"
+  },
+  {
+    title: "EVERYDAY JOURNEY",
+    subtitle: "FREEDOM WITHOUT FEAR",
+    description: "Walking home, waiting for transport or travelling alone should be normal activities, not situations filled with fear and uncertainty.",
+    button: "CONTINUE"
+  },
+  {
+    title: "IDENTIFY THE RISKS",
+    subtitle: "LOOK AROUND AND EXPLORE",
+    description: "Find the glowing objects around you. Select each one using your controller trigger or desktop mouse to discover different safety challenges.",
+    button: "EXPLORE HOTSPOTS"
+  },
+  {
+    title: "BUILD A SAFER WORLD",
+    subtitle: "FROM FEAR TO SECURITY",
+    description: "Well-lit streets, reliable transport, accessible emergency services, community support and responsible citizens can create safer environments.",
+    button: "SEE THE SOLUTION"
+  },
+  {
+    title: "WOMEN'S EMPOWERMENT",
+    subtitle: "CONFIDENCE. EQUALITY. INDEPENDENCE.",
+    description: "Women deserve equal opportunities, education, freedom of movement, respect and the confidence to pursue their dreams.",
+    button: "CONTINUE"
+  },
+  {
+    title: "BE PART OF THE CHANGE",
+    subtitle: "SAFETY IS EVERYONE'S RESPONSIBILITY",
+    description: "When women feel safe, society moves forward. Respect others, challenge discrimination and support safer communities.",
+    button: "FINISH EXPERIENCE"
+  }
+];
+
+let currentScene = 0;
+
+const heading = document.querySelector("#heading");
+const description = document.querySelector("#description");
+const details = document.querySelector("#details");
+const actionButton = document.querySelector("#actionButton");
+const navigation = document.querySelector("#navigation");
+const hotspots = document.querySelector("#hotspots");
+const safeEnvironment = document.querySelector("#safeEnvironment");
+const environment = document.querySelector("#environment");
+const ground = document.querySelector("#ground");
+const sky = document.querySelector("#sky");
+const restart = document.querySelector("#restart");
+
+function showScene(index) {
+  if (index < 0 || index >= scenes.length) return;
+  currentScene = index;
+  const scene = scenes[index];
+
+  heading.setAttribute("value", scene.title);
+  description.setAttribute("value", scene.subtitle);
+  details.setAttribute("value", scene.description);
+  actionButton.setAttribute("text",
+    "value: " + scene.button +
+    "; align: center; color: white; width: 3.5; font: roboto");
+
+  const backgrounds = [
+    "#101A2B", "#101522", "#182333", "#101A2B",
+    "#153B35", "#25204B", "#142D35"
+  ];
+  sky.setAttribute("color", backgrounds[index]);
+
+  hotspots.setAttribute("visible", index === 3);
+  safeEnvironment.setAttribute("visible", index >= 4);
+  environment.setAttribute("visible", index !== 5 && index !== 6);
+  navigation.setAttribute("visible", index > 0 && index < 6);
+  restart.setAttribute("visible", index === 6);
+  ground.setAttribute("color", index === 4 ? "#365D50" : "#293747");
+
+  const ambient = document.querySelector('[light*="ambient"]');
+  if (ambient) {
+    ambient.setAttribute("light",
+      "type: ambient; color: #FFFFFF; intensity: " +
+      (index >= 4 ? "1.2" : "0.8"));
+  }
+}
+
+actionButton.addEventListener("click", function() {
+  if (currentScene === 0) showScene(1);
+  else if (currentScene === 3) showScene(4);
+  else if (currentScene === 4) showScene(5);
+  else if (currentScene === 5) showScene(6);
+  else if (currentScene === 6) showScene(0);
+  else showScene(currentScene + 1);
+});
+
+AFRAME.registerComponent("hotspot", {
+  schema: {
+    title: {type: "string"},
+    message: {type: "string"}
+  },
+  init: function() {
+    this.el.addEventListener("click", () => {
+      heading.setAttribute("value", this.data.title);
+      description.setAttribute("value", "SAFETY AWARENESS");
+      details.setAttribute("value", this.data.message);
+    });
+  }
+});
+
+AFRAME.registerComponent("scene-nav", {
+  schema: {target: {type: "int"}},
+  init: function() {
+    this.el.addEventListener("click", () => {
+      if (this.data.target === 99) {
+        showScene(Math.min(currentScene + 1, 6));
+      } else {
+        showScene(Math.max(currentScene - 1, 0));
+      }
+    });
+  }
+});
+
+AFRAME.registerComponent("restart-action", {
+  init: function() {
+    this.el.addEventListener("click", () => showScene(0));
+  }
+});
+
+AFRAME.registerComponent("button-action", {
+  init: function() {
+    this.el.addEventListener("mouseenter", () => {
+      this.el.setAttribute("material", "color", "#20A9C7");
+    });
+    this.el.addEventListener("mouseleave", () => {
+      this.el.setAttribute("material", "color", "#087E9D");
+    });
+  }
+});
+
+window.addEventListener("load", () => showScene(0));
+</script>
+</body>
+</html>
